@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+    
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../Paginas-css/Js.css">
+    <title>Guia de JavaScript | Dev Guia</title>
+</head>
+
+<body>
+
+<aside class="sidebar">
+    <div id="inicio">
+        <h1>Guia de JS</h1>
+        <img src="../Imagens/js.png" alt="Logo do JavaScript">
+        <a href="../index.html">Início</a>
+    </div>
+
+    <nav>
+        <a href="#introducao" class="nav-item">
+            <span>O que é JS</span>
+        </a>
+        <a href="#variaveis" class="nav-item">
+            <span>Variáveis</span>
+        </a>
+        <a href="#funcoes" class="nav-item">
+            <span>Funções</span>
+        </a>
+        <a href="#eventos" class="nav-item">
+            <span>Eventos</span>
+        </a>
+        <a href="#condicoes" class="nav-item">
+            <span>Condições</span>
+        </a>
+        <a href="#arrays" class="nav-item">
+            <span>Arrays e objetos</span>
+        </a>
+        <a href="#fontes" class="nav-item">
+            <span>Fontes</span>
+        </a>
+    </nav>
+</aside>
+
+<div class="main">
+    <main>
+
+        <section id="introducao" class="conteudo">
+            <h1>O que é JavaScript?</h1>
+
+            <p>JavaScript é a linguagem de programação da web. O HTML monta a estrutura e o CSS cuida da aparência, mas nenhum dos dois toma decisões: quem faz isso é o JavaScript. Ele lê dados, compara valores, repete tarefas e reage ao que o usuário faz, como clicar, digitar ou enviar um formulário.</p>
+
+            <p>É por causa dele que um menu abre e fecha, um carrinho soma os produtos, um formulário avisa que o e-mail está errado e um jogo responde ao teclado. Sem JavaScript, uma página é só um cartaz: bonito, mas parado.</p>
+
+            <p>Hoje a linguagem também roda fora do navegador, em servidores, aplicativos e até em robôs, o que a torna uma das mais usadas do mundo. E o melhor: para começar, você só precisa de um navegador e de um editor de texto.</p>
+
+            <h2>Onde o código fica</h2>
+
+            <p>Existem duas formas de usar JavaScript em uma página. A primeira é escrever direto no HTML, dentro da tag <code>&lt;script&gt;</code>:</p>
+
+<pre><code>&lt;script&gt;
+    alert("Olá, mundo!");
+&lt;/script&gt;</code></pre>
+
+            <p>A segunda, e mais organizada, é criar um arquivo separado com a extensão <code>.js</code> e chamá-lo na página:</p>
+
+<pre><code>&lt;script src="script.js"&gt;&lt;/script&gt;</code></pre>
+
+            <h2>Primeiros comandos</h2>
+
+<pre><code>alert("Olá, mundo!");
+
+console.log("Esta mensagem aparece no console do navegador");
+
+document.body.style.background = "#130f24";</code></pre>
+
+            <ul class="lista">
+                <li><strong>alert:</strong> abre uma caixa de aviso na tela.</li>
+                <li><strong>console.log:</strong> escreve uma mensagem no console, ótimo para testar e encontrar erros.</li>
+                <li><strong>document:</strong> representa a página e permite alterá-la pelo código.</li>
+            </ul>
+
+            <p>Para abrir o console, clique com o botão direito na página, escolha "Inspecionar" e vá até a aba "Console".</p>
+        </section>
+
+        <section id="variaveis" class="conteudo">
+            <h1>Variáveis</h1>
+
+            <p>Uma variável é um espaço com nome onde você guarda um valor. Pense em uma caixa etiquetada: você escreve "idade" na etiqueta e coloca um número dentro. Depois, pode ler o que está lá ou trocar por outro valor.</p>
+
+<pre><code>const nome = "Maria";
+let idade = 16;
+idade = 17;
+
+console.log(nome);
+console.log(idade);</code></pre>
+
+            <ul class="lista">
+                <li><strong>let:</strong> cria uma variável que pode mudar de valor.</li>
+                <li><strong>const:</strong> cria uma variável que não pode receber outro valor depois de criada.</li>
+                <li><strong>var:</strong> é o jeito antigo, ainda funciona, mas hoje se prefere <code>let</code> e <code>const</code>.</li>
+            </ul>
+
+            <h2>Tipos de valores</h2>
+
+            <p>Cada valor tem um tipo, e o tipo define o que você pode fazer com ele:</p>
+
+<pre><code>const texto = "Olá";          // string, um texto
+const numero = 42;            // number, um número
+const decimal = 1.5;          // number, com casas decimais
+const ativo = true;           // boolean, verdadeiro ou falso
+const vazio = null;           // null, ausência proposital de valor
+let indefinido;               // undefined, ainda sem valor
+
+const lista = ["HTML", "CSS", "JS"];
+const pessoa = { nome: "Maria", idade: 17 };</code></pre>
+
+            <h2>Juntando textos</h2>
+
+            <p>Para montar frases com variáveis, use o sinal de mais ou um template literal, que fica entre crases:</p>
+
+<pre><code>const nome = "Maria";
+const idade = 17;
+
+console.log("Olá, " + nome + "! Você tem " + idade + " anos.");
+console.log(`Olá, ${nome}! Você tem ${idade} anos.`);</code></pre>
+
+            <p>Os dois jeitos mostram a mesma frase. O segundo é mais fácil de ler e permite quebrar linha dentro do texto.</p>
+        </section>
+
+        <section id="funcoes" class="conteudo">
+            <h1>Funções</h1>
+
+            <p>Uma função é um bloco de código com nome, feito para ser usado várias vezes. Em vez de repetir as mesmas linhas em cinco lugares, você escreve uma vez e chama a função quando precisar.</p>
+
+<pre><code>function saudar(nome) {
+    return "Olá, " + nome + "!";
+}
+
+saudar("Maria");
+saudar("Davi");</code></pre>
+
+            <ul class="lista">
+                <li><strong>Parâmetro:</strong> é o dado que a função recebe, como <code>nome</code>.</li>
+                <li><strong>return:</strong> devolve o resultado para quem chamou a função.</li>
+                <li><strong>Chamada:</strong> é o momento em que você usa a função, como <code>saudar("Maria")</code>.</li>
+            </ul>
+
+            <h2>Função com cálculo</h2>
+
+<pre><code>function calcularMedia(nota1, nota2) {
+    const media = (nota1 + nota2) / 2;
+    return media;
+}
+
+console.log(calcularMedia(8, 6));</code></pre>
+
+            <h2>Arrow functions</h2>
+
+            <p>Existe uma forma mais curta de escrever funções, usando a seta <code>=&gt;</code>:</p>
+
+<pre><code>const saudar = (nome) =&gt; "Olá, " + nome + "!";
+
+const somar = (a, b) =&gt; a + b;
+
+console.log(somar(2, 3));</code></pre>
+
+            <p>Quando a função tem só uma linha, o <code>return</code> fica escondido: o valor da direita já é o resultado.</p>
+        </section>
+
+        <section id="eventos" class="conteudo">
+            <h1>Eventos</h1>
+
+            <p>Eventos são acontecimentos na página: um clique, uma tecla, o envio de um formulário, o fim do carregamento. O JavaScript consegue "escutar" esses acontecimentos e executar uma função quando eles acontecem.</p>
+
+            <h2>Escutando um clique</h2>
+
+<pre><code>const botao = document.querySelector("button");
+
+botao.addEventListener("click", function () {
+    alert("Você clicou!");
+});</code></pre>
+
+            <ul class="lista">
+                <li><strong>querySelector:</strong> busca um elemento da página usando um seletor de CSS.</li>
+                <li><strong>addEventListener:</strong> registra uma função para rodar quando o evento acontecer.</li>
+                <li><strong>click:</strong> é o evento de clique.</li>
+            </ul>
+
+            <h2>Alterando a página</h2>
+
+            <p>Com o elemento em mãos, você pode mudar o texto, o estilo e as classes dele:</p>
+
+<pre><code>const titulo = document.querySelector("h1");
+
+titulo.textContent = "Novo título";
+titulo.style.color = "#ffd900";
+titulo.classList.add("destaque");</code></pre>
+
+            <h2>Outros eventos comuns</h2>
+
+<pre><code>const campo = document.querySelector("input");
+
+campo.addEventListener("input", function (evento) {
+    console.log("Digitou: " + evento.target.value);
+});
+
+campo.addEventListener("submit", function (evento) {
+    evento.preventDefault();
+});</code></pre>
+
+            <ul class="lista">
+                <li><strong>input:</strong> acontece a cada tecla digitada em um campo.</li>
+                <li><strong>submit:</strong> acontece quando um formulário é enviado.</li>
+                <li><strong>keydown:</strong> acontece quando uma tecla é pressionada.</li>
+                <li><strong>mouseover:</strong> acontece quando o mouse passa por cima do elemento.</li>
+                <li><strong>preventDefault:</strong> impede o comportamento padrão, como recarregar a página.</li>
+            </ul>
+        </section>
+
+        <section id="condicoes" class="conteudo">
+            <h1>Condições</h1>
+
+            <p>Condições permitem que o programa escolha um caminho. O código pergunta "isto é verdadeiro?" e executa um bloco ou outro, de acordo com a resposta.</p>
+
+<pre><code>const nota = 8;
+
+if (nota &gt;= 6) {
+    alert("Aprovado");
+} else {
+    alert("Reprovado");
+}</code></pre>
+
+            <ul class="lista">
+                <li><strong>if:</strong> executa o bloco se a condição for verdadeira.</li>
+                <li><strong>else:</strong> executa o bloco se a condição for falsa.</li>
+                <li><strong>else if:</strong> testa outra condição antes de desistir.</li>
+            </ul>
+
+            <h2>Várias possibilidades</h2>
+
+<pre><code>const nota = 7.5;
+
+if (nota &gt;= 9) {
+    console.log("Excelente");
+} else if (nota &gt;= 6) {
+    console.log("Aprovado");
+} else if (nota &gt;= 4) {
+    console.log("Recuperação");
+} else {
+    console.log("Reprovado");
+}</code></pre>
+
+            <h2>Operadores de comparação</h2>
+
+<pre><code>10 &gt; 5      // maior que
+10 &lt; 5      // menor que
+10 &gt;= 10    // maior ou igual
+10 &lt;= 5     // menor ou igual
+10 === 10   // igual em valor e tipo
+10 !== 5    // diferente
+!ativo      // nega um valor verdadeiro ou falso</code></pre>
+
+            <p>Use <code>===</code> em vez de <code>==</code>: o primeiro compara valor e tipo, o segundo tenta converter os tipos e pode dar resultados estranhos.</p>
+
+            <h2>Combinando condições</h2>
+
+<pre><code>const idade = 20;
+const temIngresso = true;
+
+if (idade &gt;= 18 &amp;&amp; temIngresso) {
+    console.log("Pode entrar");
+}
+
+if (idade &lt; 18 || !temIngresso) {
+    console.log("Não pode entrar");
+}</code></pre>
+
+            <ul class="lista">
+                <li><strong>&amp;&amp;:</strong> só é verdadeiro se as duas condições forem verdadeiras.</li>
+                <li><strong>||:</strong> é verdadeiro se pelo menos uma for verdadeira.</li>
+                <li><strong>!:</strong> inverte o valor: verdadeiro vira falso e falso vira verdadeiro.</li>
+            </ul>
+        </section>
+
+        <section id="arrays" class="conteudo">
+            <h1>Arrays e objetos</h1>
+
+            <p>Até aqui você guardou um valor por variável. Mas um site costuma lidar com muitos dados ao mesmo tempo, e para isso existem duas estruturas: o array, que é uma lista, e o objeto, que é uma ficha com campos nomeados.</p>
+
+            <h2>Arrays</h2>
+
+<pre><code>const linguagens = ["HTML", "CSS", "JavaScript"];
+
+console.log(linguagens[0]);
+console.log(linguagens.length);
+
+linguagens.push("Python");
+console.log(linguagens);</code></pre>
+
+            <ul class="lista">
+                <li><strong>Índice:</strong> a posição do item, que começa em zero.</li>
+                <li><strong>length:</strong> mostra quantos itens a lista tem.</li>
+                <li><strong>push:</strong> adiciona um item no final.</li>
+                <li><strong>forEach:</strong> percorre todos os itens.</li>
+            </ul>
+
+<pre><code>linguagens.forEach(function (linguagem) {
+    console.log("Estudando " + linguagem);
+});</code></pre>
+
+            <h2>Objetos</h2>
+
+<pre><code>const aluno = {
+    nome: "Maria",
+    idade: 17,
+    curso: "Desenvolvimento Web"
+};
+
+console.log(aluno.nome);
+console.log(aluno["idade"]);
+
+aluno.idade = 18;</code></pre>
+
+            <p>O objeto guarda pares de chave e valor. Você acessa um valor pelo nome da chave, com ponto ou com colchetes, e pode alterar o valor quando precisar.</p>
+
+            <h2>Lista de objetos</h2>
+
+<pre><code>const alunos = [
+    { nome: "Maria", nota: 9 },
+    { nome: "Davi", nota: 7 }
+];
+
+alunos.forEach(function (aluno) {
+    console.log(aluno.nome + " tirou " + aluno.nota);
+});</code></pre>
+
+            <p>Essa combinação é a base de quase todo site: uma lista de itens, cada um com seus campos, percorrida e mostrada na tela.</p>
+        </section>
+
+        <section id="fontes" class="conteudo">
+            <h1>Fontes</h1>
+
+            <p>Para continuar estudando JavaScript, estas são as referências oficiais e gratuitas:</p>
+
+            <ul class="lista">
+                <li><strong>MDN Web Docs:</strong> <a href="https://developer.mozilla.org/pt-BR/docs/Web/JavaScript" target="_blank" rel="noopener noreferrer">developer.mozilla.org/pt-BR/docs/Web/JavaScript</a>, o guia mais completo, em português.</li>
+                <li><strong>Referência da linguagem:</strong> <a href="https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Reference" target="_blank" rel="noopener noreferrer">todos os comandos e objetos do JavaScript</a>.</li>
+                <li><strong>JavaScript.info:</strong> <a href="https://javascript.info/" target="_blank" rel="noopener noreferrer">javascript.info</a>, um curso moderno e detalhado, do básico ao avançado.</li>
+                <li><strong>Especificação oficial:</strong> <a href="https://tc39.es/ecma262/" target="_blank" rel="noopener noreferrer">tc39.es/ecma262</a>, o padrão ECMAScript.</li>
+                <li><strong>Curso gratuito:</strong> <a href="https://www.freecodecamp.org/portuguese/" target="_blank" rel="noopener noreferrer">freeCodeCamp em português</a>.</li>
+                <li><strong>Compatibilidade:</strong> <a href="https://caniuse.com/" target="_blank" rel="noopener noreferrer">caniuse.com</a>, para ver o que cada navegador já suporta.</li>
+            </ul>
+        </section>
+
+    </main>
+
+    <footer>
+        <div>
+            <h2>Dev Guia</h2>
+            <p>Kaleb Suárez Dourado <span>Davi Augusto</span></p>
+
+            <div class="links">
+            <a href="https://github.com/solionkyoyt-pixel" target="_blank" rel="noopener noreferrer">Github - solionkyoyt-pixel</a>
+            <a href="https://github.com/flawersz" id="flawersz" target="_blank" rel="noopener noreferrer">Github - flawersz</a>
+            </div>
+        </div>
+    </footer>
+</div>
+
+</body>
+</html>

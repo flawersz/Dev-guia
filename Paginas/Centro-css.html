@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+    
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../Paginas-css/Centro-css.css">
+    <title>Guia de CSS | Dev Guia</title>
+</head>
+
+<body>
+
+<aside class="sidebar">
+    <div id="inicio">
+        <h1>Guia de CSS</h1>
+        <img src="../Imagens/Css.png" alt="Logo do CSS">
+        <a href="../index.html">Início</a>
+    </div>
+
+    <nav>
+        
+    <a href="#seletores" class="nav-item">
+        <span>Sintaxe/Seletores</span>
+    </a>
+
+    <a href="#box-model" class="nav-item">
+        <span>Box Model</span>
+    </a>
+
+    <a href="#cascata" class="nav-item">
+        <span>Cascata</span>
+    </a>
+
+    <a href="#flexbox" class="nav-item">
+        <span>Flexbox</span>
+    </a>
+
+    <a href="#fontes" class="nav-item">
+        <span>Fontes</span>
+    </a>
+
+    </nav>
+</aside>
+
+<div class="main">
+    <main>
+        
+        <section id="seletores" class="conteudo">
+            <h1>Sintaxe/Seletores</h1>
+            <p>CSS significa <strong>Cascading Style Sheets</strong>, ou Folhas de Estilo em Cascata. É a linguagem que define a aparência de uma página HTML: cores, fontes, tamanhos, espaçamentos, bordas, sombras e o posicionamento de cada elemento.</p>
+
+            <p>Sem o CSS, toda página seria texto preto em fundo branco, um embaixo do outro. É ele que transforma a estrutura em um layout bonito e legível, e é ele também que faz o site se adaptar ao celular.</p>
+
+        <h2>Estrutura do CSS</h2>
+
+        <p>
+            Uma regra CSS é composta por um seletor e um
+            bloco de declarações. Cada declaração possui
+            uma propriedade e um valor.
+        </p>
+
+        <pre><code>seletor {
+    propriedade: valor;
+}</code></pre>
+
+        <p>Um exemplo real, que deixa todos os parágrafos cinza e com espaçamento entre as linhas:</p>
+
+        <pre><code>p {
+    color: #aca2cc;
+    line-height: 1.7;
+}</code></pre>
+
+        <h2>Seletores</h2>
+
+        <p>Os seletores permitem identificar quais elementos HTML receberão determinada estilização. Os principais são:</p>
+
+        <ul class="lista">
+            <li><strong>Seletor de elemento:</strong> seleciona elementos por sua tag, como <code>h1</code>.</li>
+            <li><strong>Seletor de classe:</strong> identifica elementos por uma classe, como <code>.card</code>.</li>
+            <li><strong>Seletor de ID:</strong> identifica um elemento por seu identificador único, como <code>#menu</code>.</li>
+            <li><strong>Seletor universal:</strong> seleciona todos os elementos da página, com <code>*</code>.</li>
+            <li><strong>Seletor de descendente:</strong> seleciona elementos que estão dentro de outros, como <code>.card a</code>.</li>
+            <li><strong>Pseudo-classe:</strong> seleciona um estado, como <code>:hover</code>, quando o mouse passa por cima.</li>
+        </ul>
+
+        <h2>Exemplo com classes</h2>
+
+        <pre><code>.botao {
+    background: #6d4fd6;
+    color: #ffffff;
+    padding: 12px 22px;
+    border-radius: 8px;
+}
+
+.botao:hover {
+    background: #8b6cf0;
+}</code></pre>
+
+        <p>No HTML, basta usar o atributo <code>class</code> para aplicar a regra: <code>&lt;a class="botao"&gt;Clique&lt;/a&gt;</code>. Vários elementos podem compartilhar a mesma classe, enquanto um ID só pode aparecer uma vez por página.</p>
+
+        </section>
+
+        <section id="box-model" class="conteudo">
+            <h1>Box Model</h1>
+            <p>O Box Model é um conceito fundamental no CSS que descreve como os elementos HTML são representados visualmente na página. Cada elemento é considerado uma caixa retangular composta por quatro partes: conteúdo, padding (preenchimento), border (borda) e margin (margem).</p>
+
+            <p>Entender isso resolve a maior parte dos problemas de espaçamento: quando um bloco "não encosta" no outro ou quando o texto fica colado na borda, quase sempre a resposta está em uma dessas quatro camadas.</p>
+
+            <h2>Componentes</h2>
+
+            <p>O modelo é dividido em quatro componentes principais, de dentro para fora:</p>
+
+            <ul class="lista">
+                <li><strong>Content (Conteúdo):</strong> área onde ficam textos, imagens e outros elementos.</li>
+                <li><strong>Padding (Preenchimento):</strong> espaço interno entre o conteúdo e a borda.</li>
+                <li><strong>Border (Borda):</strong> contorno que envolve o elemento.</li>
+                <li><strong>Margin (Margem):</strong> espaço externo que separa um elemento dos demais.</li>
+            </ul>
+
+            <h2>Exemplo prático</h2>
+
+        <pre><code>.caixa {
+    width: 300px;
+    padding: 20px;
+    border: 2px solid #f05223;
+    margin: 15px;
+    box-sizing: border-box;
+}</code></pre>
+
+            <p>Com <code>box-sizing: border-box</code>, a largura de 300px já inclui o padding e a borda, o que evita que a caixa fique maior do que o planejado. É por isso que quase todo projeto começa com <code>* { box-sizing: border-box; }</code>.</p>
+
+            <p>Compreender o Box Model é essencial para controlar dimensões, espaçamentos e alinhamentos, evitando problemas na organização dos elementos de uma página.</p>
+        </section>
+
+        <section id="cascata" class="conteudo">
+            <h1>Cascata</h1>
+            <p>A cascata é um princípio central do CSS que determina como os estilos são aplicados aos elementos HTML. Quando múltiplas regras de estilo se aplicam a um mesmo elemento, a cascata define a ordem de prioridade para determinar qual estilo será aplicado.</p>
+
+            <p>O nome "em cascata" vem justamente disso: as regras descem pela folha de estilo e a última que vence é escolhida por critérios bem definidos, não por acaso.</p>
+
+            <h2>Fatores da cascata</h2>
+
+            <p>Sua definição considera três fatores principais:</p>
+
+            <ul class="lista">
+                <li><strong>Importância:</strong> determina a prioridade das declarações, incluindo o uso de <code>!important</code>.</li>
+                <li><strong>Especificidade:</strong> estabelece qual seletor possui maior prioridade. Um ID vence uma classe, que vence uma tag.</li>
+                <li><strong>Ordem de declaração:</strong> quando as regras possuem a mesma prioridade e especificidade, geralmente prevalece aquela declarada por último.</li>
+            </ul>
+
+            <h2>Quem vence na prática</h2>
+
+        <pre><code>p {
+    color: #aca2cc;
+}
+
+.texto {
+    color: #ffd900;
+}
+
+#principal {
+    color: #f05223;
+}</code></pre>
+
+            <p>Se um parágrafo tiver <code>class="texto"</code> e <code>id="principal"</code>, a cor final será a do ID, porque ele tem a maior especificidade. Se duas regras empatarem, vale a que estiver mais abaixo no arquivo.</p>
+
+            <p>A cascata permite organizar diferentes estilos e controlar conflitos entre regras, garantindo maior consistência na aparência de uma página. Use <code>!important</code> só quando não houver outra saída, porque ele quebra essa ordem e dificulta a manutenção.</p>
+        </section>
+
+        <section id="flexbox" class="conteudo">
+            <h1>Flexbox</h1>
+            <p>O Flexbox (Flexible Box Layout) é um modelo de layout do CSS que facilita a criação de layouts flexíveis e responsivos. Ele permite que os elementos dentro de um contêiner sejam distribuídos e alinhados de maneira eficiente, mesmo quando o tamanho dos elementos é desconhecido ou dinâmico.</p>
+
+            <p>Ele trabalha com dois eixos: o principal, na direção definida pelo <code>flex-direction</code>, e o transversal, perpendicular a ele. Alinhar no eixo principal é trabalho do <code>justify-content</code>; no transversal, do <code>align-items</code>.</p>
+
+            <h2>Principais propriedades</h2>
+
+            <ul class="lista">
+                <li><strong>Display:</strong> ativa o modelo Flexbox com <code>display: flex</code>.</li>
+                <li><strong>Flex-direction:</strong> determina a direção dos elementos, em linhas (<code>row</code>) ou colunas (<code>column</code>).</li>
+                <li><strong>Justify-content:</strong> controla a distribuição dos elementos no eixo principal.</li>
+                <li><strong>Align-items:</strong> controla o alinhamento dos elementos no eixo transversal.</li>
+                <li><strong>Flex-wrap:</strong> permite que os elementos ocupem novas linhas quando necessário.</li>
+                <li><strong>Gap:</strong> define o espaçamento entre os elementos.</li>
+            </ul>
+
+            <h2>Exemplo de menu</h2>
+
+        <pre><code>.menu {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}</code></pre>
+
+            <p>Esse bloco já resolve um menu completo: os itens ficam lado a lado, distribuídos com espaço entre eles, centralizados na vertical e quebram para a linha de baixo em telas pequenas.</p>
+
+            <p>O Flexbox é bastante utilizado na criação de menus, barras laterais, cartões, galerias e outros layouts que exigem alinhamento e distribuição de elementos.</p>
+        </section>
+
+        <section id="fontes" class="conteudo">
+            <h1>Fontes</h1>
+
+            <p>Para se aprofundar em CSS, estas são as referências oficiais e gratuitas:</p>
+
+            <ul class="lista">
+                <li><strong>MDN Web Docs:</strong> <a href="https://developer.mozilla.org/pt-BR/docs/Web/CSS" target="_blank" rel="noopener noreferrer">developer.mozilla.org/pt-BR/docs/Web/CSS</a>, o guia mais completo, em português.</li>
+                <li><strong>Referência de propriedades:</strong> <a href="https://developer.mozilla.org/pt-BR/docs/Web/CSS/Reference" target="_blank" rel="noopener noreferrer">lista de todas as propriedades CSS</a>.</li>
+                <li><strong>Guia de Flexbox:</strong> <a href="https://css-tricks.com/snippets/css/a-guide-to-flexbox/" target="_blank" rel="noopener noreferrer">css-tricks.com</a>, com exemplos visuais.</li>
+                <li><strong>W3C:</strong> <a href="https://www.w3.org/Style/CSS/" target="_blank" rel="noopener noreferrer">w3.org/Style/CSS</a>, os padrões da linguagem.</li>
+                <li><strong>Curso gratuito:</strong> <a href="https://www.freecodecamp.org/portuguese/" target="_blank" rel="noopener noreferrer">freeCodeCamp em português</a>.</li>
+            </ul>
+        </section>
+
+    </main>
+
+    <footer>
+        <div>
+            <h2>Dev Guia</h2>
+            <p>Kaleb Suárez Dourado <span>Davi Augusto</span></p>
+
+            <div class="links">
+            <a href="https://github.com/solionkyoyt-pixel" target="_blank" rel="noopener noreferrer">Github - solionkyoyt-pixel</a>
+            <a href="https://github.com/flawersz" id="flawersz" target="_blank" rel="noopener noreferrer">Github - flawersz</a>
+            </div>
+        </div>
+    </footer>
+</div>
+
+</body>
+
+</html>

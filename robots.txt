@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://devguia.squareweb.app/sitemap.xml
